@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Subscription Billing, Reminder & Customer Management SaaS</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark">SB</span>
+        <div>
+          <h1>Subscription Billing</h1>
+          <p>Reminder & Customer Management</p>
+        </div>
+      </div>
+      <nav class="nav">
+        <button class="nav-link active" data-panel="dashboard">Dashboard</button>
+        <button class="nav-link" data-panel="customers">Customers</button>
+        <button class="nav-link" data-panel="subscriptions">Subscriptions</button>
+        <button class="nav-link" data-panel="reminders">Reminders</button>
+        <button class="nav-link" data-panel="invoices">Invoices & Ledger</button>
+        <button class="nav-link" data-panel="analytics">Analytics</button>
+        <button class="nav-link" data-panel="settings">Roles & Settings</button>
+      </nav>
+      <div class="sidebar-footer">
+        <p>Tenant: Brightwave Labs</p>
+        <span class="pill">Growth Plan</span>
+      </div>
+    </aside>
+
+    <main class="content">
+      <header class="topbar">
+        <div>
+          <h2 id="panel-title">Dashboard Overview</h2>
+          <p class="muted">Track subscriptions, automate reminders, and collect payments on time.</p>
+        </div>
+        <div class="actions">
+          <button class="button">+ Add Customer</button>
+          <button class="button outline">Create Subscription</button>
+        </div>
+      </header>
+
+      <section class="panel active" id="dashboard">
+        <div class="grid">
+          <div class="card highlight">
+            <h3>Total Active Subscriptions</h3>
+            <p class="metric">1,248</p>
+            <span class="trend positive">+6.2% this month</span>
+          </div>
+          <div class="card">
+            <h3>Due Today</h3>
+            <p class="metric">36</p>
+            <span class="trend">12 paid • 24 pending</span>
+          </div>
+          <div class="card">
+            <h3>Due in Next 7 Days</h3>
+            <p class="metric">142</p>
+            <span class="trend">Auto-reminders queued</span>
+          </div>
+          <div class="card">
+            <h3>Overdue Subscriptions</h3>
+            <p class="metric">19</p>
+            <span class="trend negative">Requires escalation</span>
+          </div>
+        </div>
+
+        <div class="grid split">
+          <div class="card">
+            <h3>Monthly Recurring Revenue (MRR)</h3>
+            <p class="metric">PKR 4,820,000</p>
+            <div class="progress">
+              <div class="progress-bar" style="width: 72%"></div>
+            </div>
+            <p class="muted">Collected vs Pending: 72% / 28%</p>
+          </div>
+          <div class="card">
+            <h3>Reminder Automation</h3>
+            <ul class="list">
+              <li>7 days before due date</li>
+              <li>3 days before due date</li>
+              <li>2 days before due date</li>
+              <li>On due date</li>
+              <li>Overdue sequence (daily)</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="customers">
+        <div class="section-header">
+          <h3>Customer Management</h3>
+          <button class="button outline">Import Customers</button>
+        </div>
+        <div class="table">
+          <div class="table-row header">
+            <span>Name</span>
+            <span>Business</span>
+            <span>Status</span>
+            <span>Next Due</span>
+            <span>Actions</span>
+          </div>
+          <div class="table-row">
+            <span>Hiba Saleem</span>
+            <span>Orion Health</span>
+            <span class="status active">Active</span>
+            <span>Oct 19, 2024</span>
+            <span>
+              <button class="button small">View</button>
+              <button class="button small outline">Message</button>
+            </span>
+          </div>
+          <div class="table-row">
+            <span>Amir Qureshi</span>
+            <span>QuickServe</span>
+            <span class="status overdue">Overdue</span>
+            <span>Sep 03, 2024</span>
+            <span>
+              <button class="button small">View</button>
+              <button class="button small outline">Message</button>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="subscriptions">
+        <div class="section-header">
+          <h3>Subscription Management</h3>
+          <button class="button outline">Add Subscription</button>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <h4>Cloud POS Suite</h4>
+            <p class="muted">Monthly recurring • PKR 28,000</p>
+            <div class="detail">
+              <span>Start:</span>
+              <strong>Apr 02, 2024</strong>
+            </div>
+            <div class="detail">
+              <span>Next Due:</span>
+              <strong>Oct 19, 2024</strong>
+            </div>
+            <div class="detail">
+              <span>Status:</span>
+              <span class="status due-soon">Due Soon</span>
+            </div>
+            <button class="button small" data-action="whatsapp" data-customer="Hiba Saleem" data-subscription="Cloud POS Suite" data-amount="PKR 28,000" data-due="Oct 19, 2024">Send WhatsApp Reminder</button>
+          </div>
+          <div class="card">
+            <h4>Analytics Pro (12 months)</h4>
+            <p class="muted">Fixed duration • PKR 180,000</p>
+            <div class="detail">
+              <span>Start:</span>
+              <strong>Jan 10, 2024</strong>
+            </div>
+            <div class="detail">
+              <span>End:</span>
+              <strong>Jan 10, 2025</strong>
+            </div>
+            <div class="detail">
+              <span>Status:</span>
+              <span class="status active">Active</span>
+            </div>
+            <button class="button small" data-action="whatsapp" data-customer="Amir Qureshi" data-subscription="Analytics Pro" data-amount="PKR 180,000" data-due="Jan 10, 2025">Send WhatsApp Reminder</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="reminders">
+        <div class="section-header">
+          <h3>Automated Reminder Queue</h3>
+          <button class="button outline">Run Scheduler</button>
+        </div>
+        <div class="card">
+          <div class="reminder-row">
+            <div>
+              <h4>Hiba Saleem • Cloud POS Suite</h4>
+              <p class="muted">Due in 7 days • Sequence: 7-day reminder</p>
+            </div>
+            <button class="button small" data-action="whatsapp" data-customer="Hiba Saleem" data-subscription="Cloud POS Suite" data-amount="PKR 28,000" data-due="Oct 19, 2024">Send WhatsApp Reminder</button>
+          </div>
+          <div class="reminder-row">
+            <div>
+              <h4>Amir Qureshi • Analytics Pro</h4>
+              <p class="muted">Overdue by 2 days • Sequence: overdue reminder</p>
+            </div>
+            <button class="button small" data-action="whatsapp" data-customer="Amir Qureshi" data-subscription="Analytics Pro" data-amount="PKR 180,000" data-due="Sep 03, 2024">Send WhatsApp Reminder</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="invoices">
+        <div class="section-header">
+          <h3>Invoices, Receipts & Ledger</h3>
+          <button class="button outline">Generate Invoice</button>
+        </div>
+        <div class="grid split">
+          <div class="card">
+            <h4>Latest Invoice</h4>
+            <p class="muted">INV-2024-1029 • PKR 28,000</p>
+            <div class="detail">
+              <span>Status:</span>
+              <span class="status due-soon">Due</span>
+            </div>
+            <div class="detail">
+              <span>Download:</span>
+              <a href="#">Invoice PDF</a>
+            </div>
+          </div>
+          <div class="card">
+            <h4>Customer Ledger Snapshot</h4>
+            <p class="muted">Outstanding balance: PKR 52,000</p>
+            <ul class="list">
+              <li>Charges: PKR 208,000</li>
+              <li>Payments: PKR 156,000</li>
+              <li>Status timeline: Active → Due Soon</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="analytics">
+        <div class="section-header">
+          <h3>Analytics & Insights</h3>
+          <button class="button outline">Export CSV</button>
+        </div>
+        <div class="grid split">
+          <div class="card">
+            <h4>Collected vs Pending</h4>
+            <p class="metric">PKR 3.48M / PKR 1.34M</p>
+            <p class="muted">MRR target: PKR 4.82M</p>
+          </div>
+          <div class="card">
+            <h4>Trial Conversions</h4>
+            <p class="metric">68%</p>
+            <p class="muted">Free trials auto-convert after 14 days</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="settings">
+        <div class="section-header">
+          <h3>User Roles & Access Control</h3>
+          <button class="button outline">Invite Staff</button>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <h4>Admin (Owner)</h4>
+            <ul class="list">
+              <li>Full access to billing, settings, and exports.</li>
+              <li>Manage plans, tenants, and branding.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4>Billing Staff</h4>
+            <ul class="list">
+              <li>Manage subscriptions and payments.</li>
+              <li>Trigger and log WhatsApp reminders.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4>Support Staff</h4>
+            <ul class="list">
+              <li>View customers, invoices, and communication logs.</li>
+              <li>No access to financial settings.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast">WhatsApp reminder prepared.</div>
+
+  <script src="app.js"></script>
+</body>
+</html>
